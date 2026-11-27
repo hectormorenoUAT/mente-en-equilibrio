@@ -1,0 +1,156 @@
+{% extends "bienestar/base.html" %}
+{% block title %}Técnicas | Mente en Equilibrio{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block content %}
+<section
+                id="tecnicas"
+                class="page active"
+            >
+
+                <div class="page-banner technique-banner">
+
+                    <div>
+
+                        <span class="mini-title">
+                            03 · TOMA UNA PAUSA
+                        </span>
+
+                        <h2>
+                            Respira.
+                            <span>Desacelera.</span>
+                        </h2>
+
+                        <p>
+                            Dedicar unos minutos a respirar
+                            lentamente puede ayudarte a hacer
+                            una pausa y concentrarte en el presente.
+                        </p>
+
+                    </div>
+
+                    <div class="big-emoji">
+                        🫁
+                    </div>
+
+                </div>
+
+
+                <div class="breathing">
+
+                    <div class="breathing-info">
+
+                        <span class="mini-title">
+                            EJERCICIO GUIADO
+                        </span>
+
+                        <h3>
+                            Respiración 4 · 4
+                        </h3>
+
+                        <p>
+                            Inhala durante 4 segundos y después
+                            exhala durante 4 segundos.
+                            Sigue el círculo y concéntrate
+                            en tu respiración.
+                        </p>
+
+                        <button
+                            id="iniciarRespiracion"
+                            class="btn-primary"
+                        >
+                            Comenzar
+                        </button>
+
+                        <button
+                            id="detenerRespiracion"
+                            class="btn-text hidden"
+                        >
+                            Detener ejercicio
+                        </button>
+
+                    </div>
+
+
+                    <div class="breathing-circle-area">
+
+                        <div
+                            id="circuloRespiracion"
+                            class="breathing-circle"
+                        >
+
+                            <strong id="faseRespiracion">
+                                LISTO
+                            </strong>
+
+                            <small id="contadorRespiracion">
+                                4
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="grounding">
+
+                    <div class="grounding-header">
+
+                        <span class="mini-title">
+                            TÉCNICA DE CONCENTRACIÓN
+                        </span>
+
+                        <h3>
+                            5 · 4 · 3 · 2 · 1
+                        </h3>
+
+                        <p>
+                            Una actividad para dirigir tu atención
+                            hacia lo que puedes percibir a tu alrededor.
+                        </p>
+
+                    </div>
+
+
+                    <div class="grounding-items">
+
+                        <button data-ground="5">
+                            <b>5</b>
+                            cosas que puedes ver
+                        </button>
+
+                        <button data-ground="4">
+                            <b>4</b>
+                            cosas que puedes tocar
+                        </button>
+
+                        <button data-ground="3">
+                            <b>3</b>
+                            cosas que puedes escuchar
+                        </button>
+
+                        <button data-ground="2">
+                            <b>2</b>
+                            cosas que puedes oler
+                        </button>
+
+                        <button data-ground="1">
+                            <b>1</b>
+                            cosa que puedes saborear
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="groundResult"
+                        class="ground-result"
+                    >
+                        Selecciona un paso para comenzar.
+                    </div>
+
+                </div>
+
+            </section>
+{% endblock %}

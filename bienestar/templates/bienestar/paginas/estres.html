@@ -1,0 +1,266 @@
+{% extends "bienestar/base.html" %}
+{% block title %}Estrés | Mente en Equilibrio{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block content %}
+<section
+                id="estres"
+                class="page active"
+            >
+
+                <div class="page-banner stress-banner">
+
+                    <div>
+
+                        <span class="mini-title">
+                            01 · COMPRENDER
+                        </span>
+
+                        <h2>
+                            Entender el
+                            <span>estrés.</span>
+                        </h2>
+
+                        <p>
+                            El estrés es una respuesta natural
+                            de nuestro cuerpo ante situaciones
+                            que percibimos como exigentes.
+                        </p>
+
+                    </div>
+
+                    <div class="big-emoji">
+                        🌿
+                    </div>
+
+                </div>
+
+
+                <div class="info-title">
+
+                    <span class="mini-title">
+                        INFORMACIÓN
+                    </span>
+
+                    <h3>
+                        Conoce lo que ocurre contigo
+                    </h3>
+
+                </div>
+
+
+                <div class="info-grid">
+
+                    <article class="info-card">
+
+                        <span>
+                            01
+                        </span>
+
+                        <h4>
+                            ¿Qué puede provocarlo?
+                        </h4>
+
+                        <p>
+                            Problemas escolares o laborales,
+                            cambios importantes, preocupaciones,
+                            falta de descanso o demasiadas
+                            responsabilidades.
+                        </p>
+
+                    </article>
+
+
+                    <article class="info-card">
+
+                        <span>
+                            02
+                        </span>
+
+                        <h4>
+                            Señales comunes
+                        </h4>
+
+                        <p>
+                            Cansancio, irritabilidad, dificultad
+                            para concentrarse, tensión muscular,
+                            inquietud o sensación de estar
+                            sobrepasado.
+                        </p>
+
+                    </article>
+
+
+                    <article class="info-card">
+
+                        <span>
+                            03
+                        </span>
+
+                        <h4>
+                            ¿Qué puedes hacer?
+                        </h4>
+
+                        <p>
+                            Haz pausas, organiza tus pendientes,
+                            descansa, muévete un poco y habla
+                            con alguien de confianza.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ACTIVIDAD DE ESTRES -->
+
+                <div class="activity-box">
+
+                    <span class="mini-title">
+                        ACTIVIDAD
+                    </span>
+
+                    <h3>
+                        Identifica cómo está tu estrés
+                    </h3>
+
+                    <p>
+                        Selecciona las señales que hayas sentido
+                        recientemente.
+                    </p>
+
+
+                    <div class="signal-grid">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="stress-signal"
+                            >
+                            Cansancio
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="stress-signal"
+                            >
+                            Irritabilidad
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="stress-signal"
+                            >
+                            Dificultad para concentrarme
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="stress-signal"
+                            >
+                            Tensión
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="stress-signal"
+                            >
+                            Preocupación
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="stress-signal"
+                            >
+                            Inquietud
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        id="analizarStress"
+                        class="btn-primary"
+                    >
+                        Analizar señales
+                    </button>
+
+
+                    <div
+                        id="stressResult"
+                        class="activity-result"
+                    ></div>
+
+                </div>
+
+
+                <div class="steps-box">
+
+                    <div class="steps-title">
+
+                        <span class="mini-title">
+                            CUANDO TE SIENTAS SOBREPASADO
+                        </span>
+
+                        <h3>
+                            Haz una pausa de cinco pasos
+                        </h3>
+
+                    </div>
+
+
+                    <div class="steps">
+
+                        <div>
+                            <b>01</b>
+                            <span>Detente</span>
+                        </div>
+
+                        <div>
+                            <b>02</b>
+                            <span>Respira</span>
+                        </div>
+
+                        <div>
+                            <b>03</b>
+                            <span>Identifica</span>
+                        </div>
+
+                        <div>
+                            <b>04</b>
+                            <span>Prioriza</span>
+                        </div>
+
+                        <div>
+                            <b>05</b>
+                            <span>Actúa</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dark-box">
+
+                    <span class="mini-title">
+                        RECUERDA
+                    </span>
+
+                    <h3>
+                        No tienes que resolver todo al mismo tiempo.
+                    </h3>
+
+                    <p>
+                        Dividir una situación en pasos pequeños
+                        puede hacer que parezca más manejable.
+                    </p>
+
+                </div>
+
+            </section>
+{% endblock %}

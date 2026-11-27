@@ -1,0 +1,191 @@
+{% extends "bienestar/base.html" %}
+{% block title %}Mi diario | Mente en Equilibrio{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block content %}
+<section
+                id="diario"
+                class="page active"
+            >
+
+                <div class="page-banner diary-banner">
+
+                    <div>
+
+                        <span class="mini-title">
+                            05 · CONÓCETE
+                        </span>
+
+                        <h2>
+                            Mi
+                            <span>diario.</span>
+                        </h2>
+
+                        <p>
+                            Escribe cómo te sientes, qué ocurrió
+                            durante tu día o cualquier pensamiento
+                            que quieras guardar.
+                        </p>
+
+                    </div>
+
+                    <div class="big-emoji">
+                        📖
+                    </div>
+
+                </div>
+
+
+                <div class="diary-box">
+
+                    <div class="diary-header">
+
+                        <div>
+
+                            <span class="mini-title">
+                                REFLEXIÓN PERSONAL
+                            </span>
+
+                            <h3>
+                                ¿Cómo fue tu día?
+                            </h3>
+
+                        </div>
+
+                        <span id="diaryDate"></span>
+
+                    </div>
+
+
+                    <textarea
+                        id="diaryText"
+                        placeholder="Escribe aquí lo que quieras recordar de hoy..."
+                    ></textarea>
+
+
+                    <div class="diary-actions">
+
+                        <button
+                            id="saveDiary"
+                            class="btn-primary"
+                        >
+                            Guardar reflexión
+                        </button>
+
+                        <button
+                            id="clearDiary"
+                            class="btn-secondary"
+                        >
+                            Limpiar
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="diaryMessage"
+                        class="activity-result"
+                    ></div>
+
+                </div>
+
+
+                <div class="reflection-prompts">
+
+                    <span class="mini-title">
+                        IDEAS PARA ESCRIBIR
+                    </span>
+
+                    <h3>
+                        Si no sabes qué escribir...
+                    </h3>
+
+
+                    <div class="prompt-grid">
+
+                        <button data-prompt="Hoy me sentí...">
+                            💭 Hoy me sentí...
+                        </button>
+
+                        <button data-prompt="Algo que me hizo feliz fue...">
+                            😊 Algo que me hizo feliz fue...
+                        </button>
+
+                        <button data-prompt="Algo que me preocupó fue...">
+                            🧠 Algo que me preocupó fue...
+                        </button>
+
+                        <button data-prompt="Mañana quiero...">
+                            🌱 Mañana quiero...
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="personal-progress">
+
+                    <div>
+
+                        <span class="mini-title">
+                            MI PROGRESO
+                        </span>
+
+                        <h3>
+                            Sigue construyendo pequeños cambios.
+                        </h3>
+
+                        <p>
+                            Cada actividad completada representa
+                            un pequeño paso.
+                        </p>
+
+                    </div>
+
+
+                    <div class="progress-stats">
+
+                        <div>
+
+                            <strong id="statHabits">
+                                0%
+                            </strong>
+
+                            <span>
+                                Hábitos
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong id="statActivities">
+                                0
+                            </strong>
+
+                            <span>
+                                Actividades
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong id="statReflections">
+                                0
+                            </strong>
+
+                            <span>
+                                Reflexiones
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+{% endblock %}

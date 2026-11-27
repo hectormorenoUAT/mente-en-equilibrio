@@ -1,0 +1,236 @@
+{% extends "bienestar/base.html" %}
+{% block title %}Hábitos | Mente en Equilibrio{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block content %}
+<section
+                id="habitos"
+                class="page active"
+            >
+
+                <div class="page-banner habits-banner">
+
+                    <div>
+
+                        <span class="mini-title">
+                            04 · CONSTANCIA
+                        </span>
+
+                        <h2>
+                            Hábitos que
+                            <span>suman.</span>
+                        </h2>
+
+                        <p>
+                            El bienestar también se construye
+                            con pequeñas acciones repetidas.
+                            No se trata de hacerlo perfecto,
+                            sino de empezar.
+                        </p>
+
+                    </div>
+
+                    <div class="big-emoji">
+                        🌱
+                    </div>
+
+                </div>
+
+
+                <div class="habit-grid">
+
+                    <article class="habit-card">
+                        <span>💧</span>
+
+                        <div>
+                            <h4>Hidratación</h4>
+
+                            <p>
+                                Toma agua durante el día
+                                y presta atención a las señales de sed.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="habit-card">
+                        <span>🥗</span>
+
+                        <div>
+                            <h4>Alimentación</h4>
+
+                            <p>
+                                Busca una alimentación variada
+                                y suficiente para tus necesidades.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="habit-card">
+                        <span>🏃</span>
+
+                        <div>
+                            <h4>Movimiento</h4>
+
+                            <p>
+                                Encuentra una actividad física
+                                que disfrutes y puedas mantener.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="habit-card">
+                        <span>🤝</span>
+
+                        <div>
+                            <h4>Conexión</h4>
+
+                            <p>
+                                Mantén contacto con personas
+                                importantes para ti.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="habit-card">
+                        <span>📵</span>
+
+                        <div>
+                            <h4>Desconexión digital</h4>
+
+                            <p>
+                                Reserva momentos sin notificaciones
+                                para descansar de la información.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="habit-card">
+                        <span>📋</span>
+
+                        <div>
+                            <h4>Organización</h4>
+
+                            <p>
+                                Divide tareas grandes en pasos
+                                pequeños y realistas.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- SEGUIMIENTO DIARIO -->
+
+                <div class="daily-habits">
+
+                    <div class="daily-title">
+
+                        <div>
+
+                            <span class="mini-title">
+                                MI DÍA
+                            </span>
+
+                            <h3>
+                                Pequeñas acciones
+                            </h3>
+
+                        </div>
+
+                        <strong id="habitProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div
+                            id="progressBar"
+                            class="progress-bar"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="habit-checks">
+
+                        <label>
+                            <input type="checkbox">
+                            <span>Tomé suficiente agua</span>
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            <span>Hice una pausa</span>
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            <span>Me moví durante el día</span>
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            <span>Tuve un momento sin pantallas</span>
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            <span>Me preparé para descansar</span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="challenge">
+
+                    <div class="challenge-icon">
+                        ✨
+                    </div>
+
+                    <div>
+
+                        <span class="mini-title">
+                            RETO DEL DÍA
+                        </span>
+
+                        <h3 id="reto">
+                            Haz una pausa de 5 minutos
+                            y respira con calma.
+                        </h3>
+
+                    </div>
+
+                    <button
+                        id="nuevoReto"
+                        class="btn-secondary"
+                    >
+                        Otro reto
+                    </button>
+
+                </div>
+
+
+                <div class="disclaimer">
+
+                    <strong>
+                        Nota importante:
+                    </strong>
+
+                    Esta página ofrece información general
+                    sobre bienestar y no sustituye la atención
+                    de profesionales de la salud.
+
+                </div>
+
+            </section>
+{% endblock %}

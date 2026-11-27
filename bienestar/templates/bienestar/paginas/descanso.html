@@ -1,0 +1,236 @@
+{% extends "bienestar/base.html" %}
+{% block title %}Descanso | Mente en Equilibrio{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block content %}
+<section
+                id="descanso"
+                class="page active"
+            >
+
+                <div class="page-banner sleep-banner">
+
+                    <div>
+
+                        <span class="mini-title">
+                            02 · RECARGA
+                        </span>
+
+                        <h2>
+                            Tu descanso
+                            <span>importa.</span>
+                        </h2>
+
+                        <p>
+                            Dormir y descansar permite que el
+                            cuerpo y la mente recuperen energía
+                            para el día siguiente.
+                        </p>
+
+                    </div>
+
+                    <div class="big-emoji">
+                        🌙
+                    </div>
+
+                </div>
+
+
+                <div class="sleep-calculator">
+
+                    <div>
+
+                        <span class="mini-title">
+                            HERRAMIENTA
+                        </span>
+
+                        <h3>
+                            ¿Cuánto duermes?
+                        </h3>
+
+                        <p>
+                            Introduce aproximadamente cuántas
+                            horas duermes por noche.
+                        </p>
+
+
+                        <div class="sleep-input">
+
+                            <input
+                                type="number"
+                                id="horasSueno"
+                                min="0"
+                                max="24"
+                                step="0.5"
+                                placeholder="7.5"
+                            >
+
+                            <span>
+                                horas
+                            </span>
+
+                            <button
+                                id="analizarSueno"
+                                class="btn-primary"
+                            >
+                                Analizar
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="resultadoSueno"
+                            class="sleep-result"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="moon">
+                        🌙
+                    </div>
+
+                </div>
+
+
+                <div class="section-header compact">
+
+                    <div>
+
+                        <span class="mini-title">
+                            HIGIENE DEL SUEÑO
+                        </span>
+
+                        <h3>
+                            Prepara tu cuerpo para descansar
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sleep-tips">
+
+                    <article>
+                        <span>📵</span>
+
+                        <h4>
+                            Reduce pantallas
+                        </h4>
+
+                        <p>
+                            Intenta desconectarte un rato
+                            antes de dormir.
+                        </p>
+                    </article>
+
+
+                    <article>
+                        <span>☕</span>
+
+                        <h4>
+                            Cuida la cafeína
+                        </h4>
+
+                        <p>
+                            Evita consumir bebidas con cafeína
+                            cerca de la hora de dormir.
+                        </p>
+                    </article>
+
+
+                    <article>
+                        <span>⏰</span>
+
+                        <h4>
+                            Mantén horarios
+                        </h4>
+
+                        <p>
+                            Una rutina constante puede facilitar
+                            el descanso.
+                        </p>
+                    </article>
+
+
+                    <article>
+                        <span>🌑</span>
+
+                        <h4>
+                            Ambiente tranquilo
+                        </h4>
+
+                        <p>
+                            Procura un espacio cómodo, oscuro
+                            y con poco ruido.
+                        </p>
+                    </article>
+
+                </div>
+
+
+                <!-- RUTINA NOCTURNA -->
+
+                <div class="activity-box">
+
+                    <span class="mini-title">
+                        ACTIVIDAD
+                    </span>
+
+                    <h3>
+                        Prepara tu rutina nocturna
+                    </h3>
+
+                    <p>
+                        Marca las acciones que realizaste
+                        antes de dormir.
+                    </p>
+
+
+                    <div class="night-checks">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="night-item"
+                            >
+                            Dejé el teléfono un rato
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="night-item"
+                            >
+                            Preparé mi habitación
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="night-item"
+                            >
+                            Me relajé antes de dormir
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                class="night-item"
+                            >
+                            Intenté mantener un horario
+                        </label>
+
+                    </div>
+
+
+                    <div
+                        id="nightResult"
+                        class="activity-result"
+                    ></div>
+
+                </div>
+
+            </section>
+{% endblock %}

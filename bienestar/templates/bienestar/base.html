@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mente en Equilibrio{% endblock %}</title>
+    <meta name="description" content="{% block description %}Información y actividades para cuidar tu bienestar personal.{% endblock %}">
+    <link rel="stylesheet" href="{% static 'bienestar/estilos.css' %}">
+</head>
+<body>
+    <div id="authScreen" class="auth-screen">
+
+        <div class="auth-left">
+
+            <div class="login-brand">
+                🧠
+            </div>
+
+            <span class="mini-title">
+                BIENESTAR PERSONAL
+            </span>
+
+            <h1>
+                Mente en
+                <span>Equilibrio</span>
+            </h1>
+
+            <p>
+                Un espacio para aprender sobre bienestar,
+                reconocer tus emociones y desarrollar
+                hábitos saludables.
+            </p>
+
+
+            <!-- INICIAR SESIÓN -->
+
+            <div id="loginPanel">
+
+                <div class="auth-heading">
+
+                    <h2>
+                        Bienvenido de nuevo
+                    </h2>
+
+                    <p>
+                        Inicia sesión para continuar.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <label for="loginUser">
+                        Usuario o correo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="loginUser"
+                        placeholder="Escribe tu usuario o correo"
+                        autocomplete="username"
+                    >
+
+
+                    <label for="loginPassword">
+                        Contraseña
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Escribe tu contraseña"
+                            autocomplete="current-password"
+                        >
+
+                        <button
+                            type="button"
+                            id="showLoginPassword"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="loginError"
+                        class="auth-message error"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        class="btn-primary login-btn"
+                    >
+                        Iniciar sesión
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <p class="auth-switch">
+                    ¿No tienes una cuenta?
+
+                    <button
+                        type="button"
+                        id="showRegister"
+                    >
+                        Crear una cuenta
+                    </button>
+                </p>
+
+            </div>
+
+
+            <!-- CREAR CUENTA -->
+
+            <div
+                id="registerPanel"
+                class="hidden"
+            >
+
+                <div class="auth-heading">
+
+                    <h2>
+                        Crea tu cuenta
+                    </h2>
+
+                    <p>
+                        Guarda tu progreso y tus actividades
+                        en este dispositivo.
+                    </p>
+
+                </div>
+
+
+                <form id="registerForm">
+
+                    <label for="registerName">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Tu nombre"
+                    >
+
+
+                    <label for="registerUser">
+                        Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerUser"
+                        placeholder="Ej. alex123"
+                    >
+
+
+                    <label for="registerEmail">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="correo@ejemplo.com"
+                    >
+
+
+                    <label for="registerPassword">
+                        Contraseña
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Mínimo 6 caracteres"
+                        >
+
+                        <button
+                            type="button"
+                            id="showRegisterPassword"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+
+                    <label for="registerPassword2">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registerPassword2"
+                        placeholder="Repite tu contraseña"
+                    >
+
+
+                    <div
+                        id="registerMessage"
+                        class="auth-message"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        class="btn-primary login-btn"
+                    >
+                        Crear cuenta
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <p class="auth-switch">
+
+                    ¿Ya tienes una cuenta?
+
+                    <button
+                        type="button"
+                        id="showLogin"
+                    >
+                        Iniciar sesión
+                    </button>
+
+                </p>
+
+            </div>
+
+
+            <small class="login-footer">
+                Tus datos se guardan únicamente en este dispositivo.
+            </small>
+
+        </div>
+
+
+        <div class="auth-right">
+
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+
+            <div class="login-phrase">
+
+                <span class="quote">
+                    “
+                </span>
+
+                <h2>
+                    Cuidar tu mente
+                    también es una forma
+                    de cuidarte.
+                </h2>
+
+                <p>
+                    Pequeños cambios pueden crear
+                    grandes diferencias.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div id="app" class="hidden">
+        <header class="navbar">
+
+            <a href="{% url 'inicio' %}" class="logo">
+
+                <div class="logo-icon">
+                    🧠
+                </div>
+
+                <div>
+
+                    <strong>
+                        Mente en
+                        <span>Equilibrio</span>
+                    </strong>
+
+                    <small>
+                        Bienestar personal
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <nav aria-label="Navegación principal">
+                <a class="nav-link{% if active_page == 'inicio' %} active{% endif %}" href="{% url 'inicio' %}"{% if active_page == 'inicio' %} aria-current="page"{% endif %}>Inicio</a>
+                <a class="nav-link{% if active_page == 'estres' %} active{% endif %}" href="{% url 'estres' %}"{% if active_page == 'estres' %} aria-current="page"{% endif %}>Estrés</a>
+                <a class="nav-link{% if active_page == 'descanso' %} active{% endif %}" href="{% url 'descanso' %}"{% if active_page == 'descanso' %} aria-current="page"{% endif %}>Descanso</a>
+                <a class="nav-link{% if active_page == 'tecnicas' %} active{% endif %}" href="{% url 'tecnicas' %}"{% if active_page == 'tecnicas' %} aria-current="page"{% endif %}>Técnicas</a>
+                <a class="nav-link{% if active_page == 'habitos' %} active{% endif %}" href="{% url 'habitos' %}"{% if active_page == 'habitos' %} aria-current="page"{% endif %}>Hábitos</a>
+                <a class="nav-link{% if active_page == 'diario' %} active{% endif %}" href="{% url 'diario' %}"{% if active_page == 'diario' %} aria-current="page"{% endif %}>Mi diario</a>
+            </nav>
+
+
+            <div class="user-area">
+
+                <button
+                    id="themeButton"
+                    class="theme-button"
+                >
+                    ☾
+                </button>
+
+
+                <div
+                    id="avatar"
+                    class="avatar"
+                >
+                    A
+                </div>
+
+
+                <span id="usuarioNombre">
+                    Usuario
+                </span>
+
+
+                <button
+                    id="logout"
+                    class="logout"
+                >
+                    Salir
+                </button>
+
+            </div>
+
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- =================================================
+             MODALES
+        ================================================== -->
+
+        <!-- SALUD MENTAL -->
+
+        <div
+            id="mentalModal"
+            class="modal-overlay hidden"
+        >
+
+            <div class="modal-card">
+
+                <button
+                    class="modal-close"
+                    data-close-modal
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    🧠
+                </div>
+
+                <span class="mini-title">
+                    SALUD MENTAL
+                </span>
+
+                <h2>
+                    Conoce cómo te sientes
+                </h2>
+
+                <p>
+                    Reconocer nuestras emociones puede ayudarnos
+                    a entender mejor lo que necesitamos.
+                </p>
+
+
+                <div class="modal-activity">
+
+                    <h4>
+                        ✍️ Actividad
+                    </h4>
+
+                    <p>
+                        Completa la frase:
+                        <strong>“En este momento me siento...”</strong>
+                    </p>
+
+                    <input
+                        type="text"
+                        id="mentalReflection"
+                        placeholder="Escribe una palabra o frase..."
+                    >
+
+                    <button
+                        id="saveMental"
+                        class="btn-primary"
+                    >
+                        Guardar actividad
+                    </button>
+
+                    <div
+                        id="mentalResult"
+                        class="activity-result"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DESCANSO -->
+
+        <div
+            id="sleepModal"
+            class="modal-overlay hidden"
+        >
+
+            <div class="modal-card">
+
+                <button
+                    class="modal-close"
+                    data-close-modal
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    🌙
+                </div>
+
+                <span class="mini-title">
+                    DESCANSO
+                </span>
+
+                <h2>
+                    Prepara una mejor noche
+                </h2>
+
+                <p>
+                    Una rutina sencilla puede ayudarte a
+                    preparar tu mente para descansar.
+                </p>
+
+
+                <div class="modal-activity">
+
+                    <h4>
+                        🌙 Mini rutina
+                    </h4>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="modal-sleep-check"
+                        >
+                        Alejarme de las pantallas
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="modal-sleep-check"
+                        >
+                        Preparar mi espacio
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            class="modal-sleep-check"
+                        >
+                        Respirar y relajarme
+                    </label>
+
+                    <button
+                        id="completeSleepActivity"
+                        class="btn-primary"
+                    >
+                        Completar
+                    </button>
+
+                    <div
+                        id="sleepActivityResult"
+                        class="activity-result"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RELAJACIÓN -->
+
+        <div
+            id="relaxModal"
+            class="modal-overlay hidden"
+        >
+
+            <div class="modal-card">
+
+                <button
+                    class="modal-close"
+                    data-close-modal
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    🫁
+                </div>
+
+                <span class="mini-title">
+                    RELAJACIÓN
+                </span>
+
+                <h2>
+                    Tómate un minuto
+                </h2>
+
+                <p>
+                    Elige una actividad para hacer una pequeña
+                    pausa durante tu día.
+                </p>
+
+
+                <div class="relax-options">
+
+                    <a class="relax-page-link" href="{% url 'tecnicas' %}">
+                        🌬️ Respiración 4 · 4
+                    </a>
+
+                    <button data-ground="5">
+                        🎯 Técnica 5 · 4 · 3 · 2 · 1
+                    </button>
+
+                    <button id="oneMinuteRelax">
+                        🧘 Pausa de un minuto
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="relaxResult"
+                    class="activity-result"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- HABITOS -->
+
+        <div
+            id="habitModal"
+            class="modal-overlay hidden"
+        >
+
+            <div class="modal-card">
+
+                <button
+                    class="modal-close"
+                    data-close-modal
+                >
+                    ×
+                </button>
+
+                <div class="modal-icon">
+                    🌱
+                </div>
+
+                <span class="mini-title">
+                    HÁBITOS
+                </span>
+
+                <h2>
+                    Construye un pequeño hábito
+                </h2>
+
+                <p>
+                    Selecciona una acción sencilla que quieras
+                    intentar realizar hoy.
+                </p>
+
+
+                <div class="habit-choice">
+
+                    <button data-habit-choice="Beber más agua">
+                        💧 Beber más agua
+                    </button>
+
+                    <button data-habit-choice="Caminar unos minutos">
+                        🏃 Caminar unos minutos
+                    </button>
+
+                    <button data-habit-choice="Hacer una pausa">
+                        🧘 Hacer una pausa
+                    </button>
+
+                    <button data-habit-choice="Dormir más temprano">
+                        🌙 Dormir más temprano
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="habitChoiceResult"
+                    class="activity-result"
+                ></div>
+
+            </div>
+
+        </div>
+
+<!-- Acceso directo al chat de WhatsApp -->
+        <a
+            class="whatsapp-float"
+            href="https://wa.me/526695552148?text=Hola%2C%20estoy%20utilizando%20Mente%20en%20Equilibrio%20y%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Contactar por WhatsApp"
+            title="Contactar por WhatsApp"
+        >
+            <span aria-hidden="true">☏</span>
+            <span class="whatsapp-float-text">Chat de WhatsApp</span>
+        </a>
+
+        <footer>
+
+            <span>
+                🧠 Mente en Equilibrio
+            </span>
+
+            <span>
+                Cuidar tu mente también es cuidarte.
+            </span>
+
+        </footer>
+    </div>
+    <script src="{% static 'bienestar/script.js' %}?v=20261127-habits-fix"></script>
+</body>
+</html>

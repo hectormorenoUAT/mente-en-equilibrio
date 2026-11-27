@@ -1,0 +1,308 @@
+{% extends "bienestar/base.html" %}
+{% block title %}Inicio | Mente en Equilibrio{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block content %}
+<section
+                id="inicio"
+                class="page active"
+            >
+
+                <div class="hero">
+
+                    <div class="hero-content">
+
+                        <span class="mini-title">
+                            UN MOMENTO PARA TI
+                        </span>
+
+
+                        <h2>
+                            Tu mente merece
+                            <span>un momento de calma.</span>
+                        </h2>
+
+
+                        <p>
+                            Aprende a reconocer el estrés,
+                            mejorar tus hábitos y encontrar
+                            pequeños momentos de bienestar
+                            durante tu día.
+                        </p>
+
+
+                        <div class="hero-buttons">
+
+                            <a href="{% url 'tecnicas' %}" class="btn-primary">
+                                Tomar una pausa →
+                            </a>
+
+
+                            <button
+                                class="btn-secondary"
+                                id="consejo"
+                            >
+                                ✨ Consejo
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-visual">
+
+                        <div class="sun"></div>
+
+                        <div class="mountain mountain-back"></div>
+
+                        <div class="mountain mountain-front"></div>
+
+                        <div class="meditation">
+                            🧘
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONSEJO -->
+
+                <div
+                    id="consejoBox"
+                    class="advice hidden"
+                >
+
+                    <div class="advice-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Consejo para ti
+                        </strong>
+
+                        <p id="textoConsejo"></p>
+
+                    </div>
+
+                    <button id="cerrarConsejo">
+                        ×
+                    </button>
+
+                </div>
+
+
+
+                <!-- PILARES INTERACTIVOS -->
+
+                <div class="section-header">
+
+                    <div>
+
+                        <span class="mini-title">
+                            CONOCE TU BIENESTAR
+                        </span>
+
+                        <h3>
+                            Cuatro pilares para sentirte mejor
+                        </h3>
+
+                    </div>
+
+                    <p>
+                        Haz clic en una tarjeta para conocer
+                        más y realizar una actividad.
+                    </p>
+
+                </div>
+
+
+                <div class="pillar-grid">
+
+
+                    <article
+                        class="pillar pillar-green interactive-card"
+                        data-modal="mentalModal"
+                    >
+
+                        <div class="pillar-number">
+                            01
+                        </div>
+
+                        <div class="pillar-icon">
+                            🧠
+                        </div>
+
+                        <h4>
+                            Salud mental
+                        </h4>
+
+                        <p>
+                            Aprende a reconocer tus emociones
+                            y cuidar tus pensamientos.
+                        </p>
+
+                        <span class="card-action">
+                            Ver actividad →
+                        </span>
+
+                    </article>
+
+
+
+                    <article
+                        class="pillar pillar-blue interactive-card"
+                        data-modal="sleepModal"
+                    >
+
+                        <div class="pillar-number">
+                            02
+                        </div>
+
+                        <div class="pillar-icon">
+                            🌙
+                        </div>
+
+                        <h4>
+                            Descanso
+                        </h4>
+
+                        <p>
+                            Conoce hábitos que pueden ayudarte
+                            a construir una mejor rutina de sueño.
+                        </p>
+
+                        <span class="card-action">
+                            Ver actividad →
+                        </span>
+
+                    </article>
+
+
+
+                    <article
+                        class="pillar pillar-orange interactive-card"
+                        data-modal="relaxModal"
+                    >
+
+                        <div class="pillar-number">
+                            03
+                        </div>
+
+                        <div class="pillar-icon">
+                            🫁
+                        </div>
+
+                        <h4>
+                            Relajación
+                        </h4>
+
+                        <p>
+                            Prueba técnicas sencillas para
+                            hacer una pausa durante el día.
+                        </p>
+
+                        <span class="card-action">
+                            Ver actividad →
+                        </span>
+
+                    </article>
+
+
+
+                    <article
+                        class="pillar pillar-purple interactive-card"
+                        data-modal="habitModal"
+                    >
+
+                        <div class="pillar-number">
+                            04
+                        </div>
+
+                        <div class="pillar-icon">
+                            🌱
+                        </div>
+
+                        <h4>
+                            Hábitos
+                        </h4>
+
+                        <p>
+                            Crea pequeñas rutinas que favorezcan
+                            tu bienestar diario.
+                        </p>
+
+                        <span class="card-action">
+                            Ver actividad →
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- CHECK IN -->
+
+                <div class="check-section">
+
+                    <div>
+
+                        <span class="mini-title">
+                            CHECK-IN
+                        </span>
+
+                        <h3>
+                            ¿Cómo te sientes hoy?
+                        </h3>
+
+                        <p>
+                            Selecciona una opción y recibe
+                            una pequeña recomendación.
+                        </p>
+
+                    </div>
+
+
+                    <div class="moods">
+
+                        <button data-mood="feliz">
+                            😄
+                            <span>Bien</span>
+                        </button>
+
+                        <button data-mood="tranquilo">
+                            😌
+                            <span>Tranquilo</span>
+                        </button>
+
+                        <button data-mood="cansado">
+                            😴
+                            <span>Cansado</span>
+                        </button>
+
+                        <button data-mood="estresado">
+                            😣
+                            <span>Estresado</span>
+                        </button>
+
+                        <button data-mood="preocupado">
+                            😟
+                            <span>Preocupado</span>
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="moodResult"
+                        class="mood-result"
+                    ></div>
+
+                </div>
+
+            </section>
+{% endblock %}
