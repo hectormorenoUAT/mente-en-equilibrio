@@ -3,14 +3,20 @@ import logging
 import os
 import urllib.request
 
-from django.core.signing import BadSignature, SignatureExpired, dumps, loads
-from django.urls import reverse
-
-from django.contrib.auth import authenticate, get_user_model, login, logout, password_validation
+from django.contrib.auth import (
+    authenticate,
+    get_user_model,
+    login,
+    logout,
+    password_validation,
+)
+from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
+from django.core.signing import BadSignature, SignatureExpired, dumps, loads
 from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import HttpResponse, JsonResponse
+from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from .models import HistorialBienestar, PerfilUsuario
@@ -18,30 +24,36 @@ from .models import HistorialBienestar, PerfilUsuario
 User = get_user_model()
 
 
-def enviar_correo_resend(destinatario, asunto, mensaje):
-    api_key = os.environ.get("RESEND_API_KEY")
+def enviar_correo_brevo(destinatario, asunto, mensaje):
+    api_key = os.environ.get("BREVO_API_KEY")
 
     if not api_key:
-        raise RuntimeError("No está configurada RESEND_API_KEY.")
+        raise RuntimeError("No está configurada BREVO_API_KEY.")
 
     payload = json.dumps({
-        "from": "Mente en Equilibrio <onboarding@resend.dev>",
-        "to": [destinatario],
+        "sender": {
+            "name": "Mente en Equilibrio",
+            "email": "soportementeenequilibrio@gmail.com",
+        },
+        "to": [
+            {"email": destinatario}
+        ],
         "subject": asunto,
-        "text": mensaje,
+        "textContent": mensaje,
     }).encode("utf-8")
 
     solicitud = urllib.request.Request(
-        "https://api.resend.com/emails",
+        "https://api.brevo.com/v3/smtp/email",
         data=payload,
         headers={
-            "Authorization": f"Bearer {api_key}",
+            "api-key": api_key,
+            "accept": "application/json",
             "Content-Type": "application/json",
         },
         method="POST",
     )
 
-    with urllib.request.urlopen(solicitud, timeout=10) as response:
+    with urllib.request.urlopen(solicitud, timeout=15) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
@@ -50,6 +62,7 @@ def _json_body(request):
         data = json.loads(request.body or b"{}")
     except (json.JSONDecodeError, UnicodeDecodeError):
         return None
+
     return data if isinstance(data, dict) else None
 
 
@@ -76,6 +89,7 @@ def _usuario_json(user, perfil):
 @require_POST
 def registro(request):
     data = _json_body(request)
+
     if data is None:
         return _error("La solicitud debe contener JSON válido.")
 
@@ -99,16 +113,23 @@ def registro(request):
     if User.objects.filter(email__iexact=email).exists():
         return _error("Ese correo ya está registrado.", 409)
 
-    candidate = User(username=username, email=email, first_name=name)
+    candidate = User(
+        username=username,
+        email=email,
+        first_name=name,
+    )
 
     try:
-        candidate.full_clean(exclude=["password", "last_login", "date_joined"])
+        candidate.full_clean(
+            exclude=["password", "last_login", "date_joined"]
+        )
     except ValidationError as exc:
         messages = [
             message
             for values in exc.message_dict.values()
             for message in values
         ]
+
         return _error(
             messages[0] if messages else "Revisa los datos de la cuenta."
         )
@@ -140,7 +161,7 @@ def registro(request):
     )
 
     try:
-        enviar_correo_resend(
+        enviar_correo_brevo(
             destinatario=candidate.email,
             asunto="Confirma tu correo | Mente en Equilibrio",
             mensaje=(
@@ -155,7 +176,7 @@ def registro(request):
 
     except Exception:
         logging.getLogger("bienestar.email").exception(
-            "Fallo al enviar correo mediante Resend: %s",
+            "Fallo al enviar correo mediante Brevo: %s",
             candidate.email,
         )
 
@@ -207,6 +228,7 @@ def confirmar_correo(request, token):
     if not user.is_active:
         user.is_active = True
         user.save(update_fields=["is_active"])
+
         message = (
             "¡Correo verificado! Tu cuenta ya está activada. "
             "Ya puedes iniciar sesión."
